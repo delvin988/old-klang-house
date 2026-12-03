@@ -1,11 +1,13 @@
+
 import React from "react";
 import { motion, useInView } from "framer-motion";
 
 import { SubHeading, MenuItem } from "../../components";
-import { data, images } from "../../constants";
+import { images } from "../../constants";
 import "./SpecialMenu.css";
 
 const easeSmooth = [0.65, 0, 0.35, 1] as const;
+
 const translations = {
   en: {
     subtitle: "Discover Our Flavors",
@@ -21,6 +23,48 @@ const translations = {
     beverages: "Minuman",
   },
 };
+
+const specialMenus = {
+  food: [
+    {
+      id: 1,
+      name: {
+        en: "Singapore-Style Bak Kut Teh",
+        id: "Bak Kut Teh Singapura",
+      },
+      description: {
+        en: "A Signature Singaporean-Style Pork Ribs Soup Featuring Tender Pork Ribs Simmered For Hours In A Fragrant Herbal Broth. Paired With Crispy Pork Skin, Braised Pork Belly, Tofu, And Shiitake Mushrooms, Creating A Rich And Satisfying Dining Experience.",
+        id: "Sup Iga Babi Khas Singapura Dengan Iga Babi Empuk Yang Dimasak Selama Berjam-Jam Dalam Kuah Herbal Yang Harum. Disajikan Bersama Kulit Babi Renyah, Perut Babi Yang Dimasak Perlahan, Tahu, Dan Jamur Shiitake, Menghasilkan Hidangan Yang Kaya Rasa Dan Memuaskan.",
+      },
+    },
+    {
+      id: 2,
+      name: {
+        en: "Malaysian-Style Bak Kut Teh",
+        id: "Bak Kut Teh Malaysia",
+      },
+      description: {
+        en: "Tender Pork Ribs Simmered In A Rich Malaysian-Style Herbal Broth, Served With Crispy Pork Skin, Pork Belly, Tofu, And Shiitake Mushrooms. A Flavorful And Comforting Bowl Perfect For Any Time Of The Day.",
+        id: "Iga Babi Yang Empuk Dimasak Perlahan Dalam Kuah Herbal Khas Malaysia Yang Kaya Rasa, Disajikan Dengan Kulit Babi Renyah, Perut Babi, Tahu, Dan Jamur Shiitake. Hidangan Hangat Dan Penuh Cita Rasa Yang Cocok Dinikmati Kapan Saja.",
+      },
+    },
+  ],
+
+  beverages: [
+    {
+      id: 3,
+      name: {
+        en: "Mineral Water",
+        id: "Air Mineral",
+      },
+      description: {
+        en: "600ml Mineral Water",
+        id: "Air Mineral 600ml",
+      },
+    },
+  ],
+};
+
 type Props = {
   language: "en" | "id";
 };
@@ -29,32 +73,7 @@ const SpecialMenu: React.FC<Props> = ({ language }) => {
   const ref = React.useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.15 });
   const t = translations[language];
-  const [menus, setMenus] = React.useState<any[]>([]);
-  const getLanguageValue = (value: string, language: "en" | "id") => {
-    const match = value.match(/EN\/(.*?)\/ID\/(.*)/);
 
-    if (!match) {
-      return value;
-    }
-
-    return language === "en" ? match[1] : match[2];
-  };
-  React.useEffect(() => {
-    fetch("https://okhrestaurant-ca7148d529c4.herokuapp.com/api/menus")
-      .then((res) => res.json())
-      .then((data) => {
-        const specialMenus = data.filter((menu: any) => menu.todaySpecial);
-
-        setMenus(specialMenus);
-      });
-  }, []);
-  const foodMenus = menus.filter(
-    (menu) => menu.category.name === "Today special makanan",
-  );
-
-  const beverageMenus = menus.filter(
-    (menu) => menu.category.name === "Today special minuman",
-  );
   return (
     <div
       ref={ref}
@@ -80,12 +99,12 @@ const SpecialMenu: React.FC<Props> = ({ language }) => {
         >
           <p className="app__specialMenu-menu_heading">{t.signature}</p>
           <div className="app__specialMenu_menu_items">
-            {foodMenus.map((menu) => (
+            {specialMenus.food.map((menu) => (
               <MenuItem
                 key={menu.id}
-                title={getLanguageValue(menu.name, language)}
+                title={menu.name[language]}
                 price=""
-                tags={getLanguageValue(menu.description, language)}
+                tags={menu.description[language]}
               />
             ))}
           </div>
@@ -113,12 +132,12 @@ const SpecialMenu: React.FC<Props> = ({ language }) => {
         >
           <p className="app__specialMenu-menu_heading">{t.beverages}</p>
           <div className="app__specialMenu_menu_items">
-            {beverageMenus.map((menu) => (
+            {specialMenus.beverages.map((menu) => (
               <MenuItem
                 key={menu.id}
-                title={getLanguageValue(menu.name, language)}
+                title={menu.name[language]}
                 price=""
-                tags={getLanguageValue(menu.description, language)}
+                tags={menu.description[language]}
               />
             ))}
           </div>

@@ -3,10 +3,10 @@ import { motion } from "framer-motion";
 import { GiHamburgerMenu } from "react-icons/gi";
 import { MdOutlineRestaurantMenu } from "react-icons/md";
 import images from "../../constants/images";
-import BookingModal from "../../container/BookModal/BookModal";
+// import BookingModal from "../../container/BookModal/BookModal";
 import "./Navbar.css";
-import PhoneModal from "../../container/PhoneModal/PhoneModal";
-import OtpModal from "../../container/OtpModal/OtpModal";
+// import PhoneModal from "../../container/PhoneModal/PhoneModal";
+// import OtpModal from "../../container/OtpModal/OtpModal";
 
 type Props = {
   language: "en" | "id";
@@ -225,7 +225,7 @@ const Navbar: React.FC<Props> = ({ language, setLanguage }) => {
         </div>
       </motion.nav>
 
-      {step === "phone" && (
+      {/* {step === "phone" && (
         <PhoneModal
           phone={phone}
           setPhone={setPhone}
@@ -234,25 +234,25 @@ const Navbar: React.FC<Props> = ({ language, setLanguage }) => {
           onSuccess={() => setStep("otp")}
           onClose={() => setStep(null)}
         />
-      )}
+      )} */}
 
-      {step === "otp" && (
-        <OtpModal
-          phone={verifiedPhone}
-          language={language}
-          onSuccess={() => setStep("booking")}
-          onClose={() => setStep(null)}
-        />
-      )}
+      {/* {step === "otp" && (
+        // <OtpModal
+        //   phone={verifiedPhone}
+        //   language={language}
+        //   onSuccess={() => setStep("booking")}
+        //   onClose={() => setStep(null)}
+        // />
+      )} */}
 
-      {step === "booking" && (
+      {/* {step === "booking" && (
         <BookingModal
           open={true}
           language={language}
           setOpen={() => setStep(null)}
           phone={verifiedPhone}
         />
-      )}
+      )} */}
     </>
   );
 };

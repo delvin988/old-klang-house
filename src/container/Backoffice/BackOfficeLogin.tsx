@@ -1,156 +1,156 @@
-import React from "react";
+// import React from "react";
 
-import { useNavigate }
-  from "react-router-dom";
+// import { useNavigate }
+//   from "react-router-dom";
 
-import "./RestaurantBackofficeDashboard.css";
+// import "./RestaurantBackofficeDashboard.css";
 
-const BackofficeLogin = () => {
+// const BackofficeLogin = () => {
 
-  const navigate =
-    useNavigate();
+//   const navigate =
+//     useNavigate();
 
-  const [username, setUsername] =
-    React.useState("");
+//   const [username, setUsername] =
+//     React.useState("");
 
-  const [password, setPassword] =
-    React.useState("");
+//   const [password, setPassword] =
+//     React.useState("");
 
-  const [loading, setLoading] =
-    React.useState(false);
+//   const [loading, setLoading] =
+//     React.useState(false);
 
-  const handleLogin = async () => {
+//   const handleLogin = async () => {
 
-    try {
+//     try {
 
-      setLoading(true);
+//       setLoading(true);
 
-      const res = await fetch(
-        "https://okhrestaurant-ca7148d529c4.herokuapp.com/api/auth/login",
-        {
-          method: "POST",
+//       const res = await fetch(
+//         "https://okhrestaurant-ca7148d529c4.herokuapp.com/api/auth/login",
+//         {
+//           method: "POST",
 
-          headers: {
-            "Content-Type":
-              "application/json",
-          },
+//           headers: {
+//             "Content-Type":
+//               "application/json",
+//           },
 
-          body: JSON.stringify({
-            username,
-            password,
-          }),
-        }
-      );
+//           body: JSON.stringify({
+//             username,
+//             password,
+//           }),
+//         }
+//       );
 
-      if (!res.ok) {
+//       if (!res.ok) {
 
-        alert(
-          "Invalid credentials"
-        );
+//         alert(
+//           "Invalid credentials"
+//         );
 
-        return;
+//         return;
 
-      }
+//       }
 
-      const data =
-        await res.json();
+//       const data =
+//         await res.json();
 
-      localStorage.setItem(
-        "token",
-        data.token
-      );
+//       localStorage.setItem(
+//         "token",
+//         data.token
+//       );
 
-      navigate(
-        "/backoffice/dashboard"
-      );
+//       navigate(
+//         "/backoffice/dashboard"
+//       );
 
-    } catch (err) {
+//     } catch (err) {
 
-      console.error(err);
+//       console.error(err);
 
-      alert("Login failed");
+//       alert("Login failed");
 
-    } finally {
+//     } finally {
 
-      setLoading(false);
+//       setLoading(false);
 
-    }
-  };
+//     }
+//   };
 
-  return (
-    <div className="backofficeLogin">
+//   return (
+//     <div className="backofficeLogin">
 
-      <div className="backofficeLogin__card">
+//       <div className="backofficeLogin__card">
 
-        <div className="backofficeLogin__header">
+//         <div className="backofficeLogin__header">
 
-          <h1>
-            Restaurant Backoffice
-          </h1>
+//           <h1>
+//             Restaurant Backoffice
+//           </h1>
 
-          <p>
-            Sign in to manage
-            reservations
-          </p>
+//           <p>
+//             Sign in to manage
+//             reservations
+//           </p>
 
-        </div>
+//         </div>
 
-        <div className="backofficeLogin__form">
+//         <div className="backofficeLogin__form">
 
-          <div className="backofficeLogin__field">
+//           <div className="backofficeLogin__field">
 
-            <label>
-              Username
-            </label>
+//             <label>
+//               Username
+//             </label>
 
-            <input
-              type="text"
-              placeholder="Enter username"
-              value={username}
-              onChange={(e) =>
-                setUsername(
-                  e.target.value
-                )
-              }
-            />
+//             <input
+//               type="text"
+//               placeholder="Enter username"
+//               value={username}
+//               onChange={(e) =>
+//                 setUsername(
+//                   e.target.value
+//                 )
+//               }
+//             />
 
-          </div>
+//           </div>
 
-          <div className="backofficeLogin__field">
+//           <div className="backofficeLogin__field">
 
-            <label>
-              Password
-            </label>
+//             <label>
+//               Password
+//             </label>
 
-            <input
-              type="password"
-              placeholder="Enter password"
-              value={password}
-              onChange={(e) =>
-                setPassword(
-                  e.target.value
-                )
-              }
-            />
+//             <input
+//               type="password"
+//               placeholder="Enter password"
+//               value={password}
+//               onChange={(e) =>
+//                 setPassword(
+//                   e.target.value
+//                 )
+//               }
+//             />
 
-          </div>
+//           </div>
 
-          <button
-            className="backofficeLogin__button"
-            onClick={handleLogin}
-            disabled={loading}
-          >
-            {loading
-              ? "Signing In..."
-              : "Login"}
-          </button>
+//           <button
+//             className="backofficeLogin__button"
+//             onClick={handleLogin}
+//             disabled={loading}
+//           >
+//             {loading
+//               ? "Signing In..."
+//               : "Login"}
+//           </button>
 
-        </div>
+//         </div>
 
-      </div>
+//       </div>
 
-    </div>
-  );
-};
+//     </div>
+//   );
+// };
 
-export default BackofficeLogin;
+// export default BackofficeLogin;

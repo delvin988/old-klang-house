@@ -5,9 +5,9 @@ import { SubHeading, Navbar } from "../../components";
 import { images } from "../../constants";
 import "./Header.css";
 
-import PhoneModal from "../../container/PhoneModal/PhoneModal";
-import OtpModal from "../../container/OtpModal/OtpModal";
-import BookingModal from "../../container/BookModal/BookModal";
+// import PhoneModal from "../../container/PhoneModal/PhoneModal";
+// import OtpModal from "../../container/OtpModal/OtpModal";
+// import BookingModal from "../../container/BookModal/BookModal";
 
 const easeSmooth = [0.65, 0, 0.35, 1] as const;
 
@@ -212,7 +212,7 @@ const Header: React.FC<Props> = ({ language, setLanguage }) => {
           </motion.div>
         </motion.div>
 
-        {step === "phone" && (
+        {/* {step === "phone" && (
           <PhoneModal
             phone={phone}
             setPhone={setPhone}
@@ -221,25 +221,25 @@ const Header: React.FC<Props> = ({ language, setLanguage }) => {
             onSuccess={() => setStep("otp")}
             onClose={() => setStep(null)}
           />
-        )}
+        )} */}
 
-        {step === "otp" && (
+        {/* {step === "otp" && (
           <OtpModal
             phone={verifiedPhone}
             language={language}
             onSuccess={() => setStep("booking")}
             onClose={() => setStep(null)}
           />
-        )}
+        )} */}
 
-        {step === "booking" && (
+        {/* {step === "booking" && (
           <BookingModal
             open={true}
             language={language}
             setOpen={() => setStep(null)}
             phone={verifiedPhone}
           />
-        )}
+        )} */}
       </div>
     </>
   );

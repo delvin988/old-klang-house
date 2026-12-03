@@ -1,143 +1,143 @@
-import React from "react";
-import { useNavigate, useParams } from "react-router-dom";
+// import React from "react";
+// import { useNavigate, useParams } from "react-router-dom";
 
-import "./QrOrderEntry.css";
+// import "./QrOrderEntry.css";
 
-type QrSession = {
-    tableNumber: string;
-    status: string;
-    openedAt: string;
-};
+// type QrSession = {
+//     tableNumber: string;
+//     status: string;
+//     openedAt: string;
+// };
 
-const API_BASE_URL = "https://okhrestaurant-ca7148d529c4.herokuapp.com";
+// const API_BASE_URL = "https://okhrestaurant-ca7148d529c4.herokuapp.com";
 
-const QrOrderEntry = () => {
-    const { qrToken } = useParams();
-    const navigate = useNavigate();
+// const QrOrderEntry = () => {
+//     const { qrToken } = useParams();
+//     const navigate = useNavigate();
 
-    const [session, setSession] =
-        React.useState<QrSession | null>(null);
+//     const [session, setSession] =
+//         React.useState<QrSession | null>(null);
 
-    const [loading, setLoading] =
-        React.useState(true);
+//     const [loading, setLoading] =
+//         React.useState(true);
 
-    const [error, setError] =
-        React.useState(false);
+//     const [error, setError] =
+//         React.useState(false);
 
-    React.useEffect(() => {
-        const validateSession = async () => {
+//     React.useEffect(() => {
+//         const validateSession = async () => {
 
-            if (!qrToken) {
-                setError(true);
-                setLoading(false);
-                return;
-            }
+//             if (!qrToken) {
+//                 setError(true);
+//                 setLoading(false);
+//                 return;
+//             }
 
-            try {
+//             try {
 
-                const response = await fetch(
-                    `${API_BASE_URL}/api/tables/session/${qrToken}`,
-                );
+//                 const response = await fetch(
+//                     `${API_BASE_URL}/api/tables/session/${qrToken}`,
+//                 );
 
-                if (!response.ok) {
-                    setError(true);
-                    return;
-                }
+//                 if (!response.ok) {
+//                     setError(true);
+//                     return;
+//                 }
 
-                const data =
-                    await response.json();
+//                 const data =
+//                     await response.json();
 
-                setSession(data);
+//                 setSession(data);
 
-            } catch (error) {
+//             } catch (error) {
 
-                console.error(error);
+//                 console.error(error);
 
-                setError(true);
+//                 setError(true);
 
-            } finally {
+//             } finally {
 
-                setLoading(false);
+//                 setLoading(false);
 
-            }
-        };
+//             }
+//         };
 
-        validateSession();
+//         validateSession();
 
-    }, [qrToken]);
+//     }, [qrToken]);
 
-    if (loading) {
-        return (
-            <div className="qrOrderPage">
-                <div className="qrOrderCard">
-                    <p>Checking table session...</p>
-                </div>
-            </div>
-        );
-    }
+//     if (loading) {
+//         return (
+//             <div className="qrOrderPage">
+//                 <div className="qrOrderCard">
+//                     <p>Checking table session...</p>
+//                 </div>
+//             </div>
+//         );
+//     }
 
-    if (error || !session) {
-        return (
-            <div className="qrOrderPage">
-                <div className="qrOrderCard">
+//     if (error || !session) {
+//         return (
+//             <div className="qrOrderPage">
+//                 <div className="qrOrderCard">
 
-                    <h1>QR Expired</h1>
+//                     <h1>QR Expired</h1>
 
-                    <p>
-                        This ordering session is no longer available.
-                    </p>
+//                     <p>
+//                         This ordering session is no longer available.
+//                     </p>
 
-                    <p>
-                        Please contact our staff.
-                    </p>
+//                     <p>
+//                         Please contact our staff.
+//                     </p>
 
-                </div>
-            </div>
-        );
-    }
+//                 </div>
+//             </div>
+//         );
+//     }
 
-    return (
-        <div className="qrOrderPage">
+//     return (
+//         <div className="qrOrderPage">
 
-            <div className="qrOrderCard">
+//             <div className="qrOrderCard">
 
-                <div className="qrOrderBrand">
-                    Old Klang House
-                </div>
+//                 <div className="qrOrderBrand">
+//                     Old Klang House
+//                 </div>
 
-                <div className="qrOrderSubtitle">
-                    Bak Kut Teh
-                </div>
+//                 <div className="qrOrderSubtitle">
+//                     Bak Kut Teh
+//                 </div>
 
-                <div className="qrOrderTable">
-                    Table {session.tableNumber}
-                </div>
+//                 <div className="qrOrderTable">
+//                     Table {session.tableNumber}
+//                 </div>
 
-                <span className="qrOrderStatus">
-                    ACTIVE
-                </span>
+//                 <span className="qrOrderStatus">
+//                     ACTIVE
+//                 </span>
 
-                <h1>
-                    Welcome
-                </h1>
+//                 <h1>
+//                     Welcome
+//                 </h1>
 
-                <p>
-                    Your table session is active.
-                    You can start ordering.
-                </p>
+//                 <p>
+//                     Your table session is active.
+//                     You can start ordering.
+//                 </p>
 
-                <button
-                    onClick={() =>
-                        navigate(`/order/q/${qrToken}/menu`)
-                    }
-                >
-                    View Menu
-                </button>
+//                 <button
+//                     onClick={() =>
+//                         navigate(`/order/q/${qrToken}/menu`)
+//                     }
+//                 >
+//                     View Menu
+//                 </button>
 
-            </div>
+//             </div>
 
-        </div>
-    );
-};
+//         </div>
+//     );
+// };
 
-export default QrOrderEntry;
+// export default QrOrderEntry;

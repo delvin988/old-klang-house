@@ -4,16 +4,16 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import { AboutUs, FindUs, Footer, Header, SpecialMenu, PromoPopup } from "./container";
 
-import RestaurantBackofficeDashboard from "./container/Backoffice/RestaurantBackofficeDashboard";
-import BackofficeLogin from "./container/Backoffice/BackOfficeLogin";
-import ReservationManagement from "./container/Backoffice/reservation/reservationManagement";
-import MenuManagement from "./container/Backoffice/menuManagement/MenuManagement";
-import CustomerManagement from "./container/Backoffice/customerManagement/CustomerManagement";
-import TableManagement from "./container/Backoffice/tableManagement/TableManagement";
-import QrOrderEntry from "./container/Order/QrOrderEntry";
-import CustomerMenu from "./container/Order/CustomerMenu";
-import OrderManagement from "./container/Backoffice/orderManagement/OrderManagement";
-import OrderHistory from "./container/Backoffice/orderHistory/OrderHistory";
+// import RestaurantBackofficeDashboard from "./container/Backoffice/RestaurantBackofficeDashboard";
+// import BackofficeLogin from "./container/Backoffice/BackOfficeLogin";
+// import ReservationManagement from "./container/Backoffice/reservation/reservationManagement";
+// import MenuManagement from "./container/Backoffice/menuManagement/MenuManagement";
+// import CustomerManagement from "./container/Backoffice/customerManagement/CustomerManagement";
+// import TableManagement from "./container/Backoffice/tableManagement/TableManagement";
+// import QrOrderEntry from "./container/Order/QrOrderEntry";
+// import CustomerMenu from "./container/Order/CustomerMenu";
+// import OrderManagement from "./container/Backoffice/orderManagement/OrderManagement";
+// import OrderHistory from "./container/Backoffice/orderHistory/OrderHistory";
 import Heritage from "./container/Heritage/Heritage";
 import "./App.css";
 
@@ -64,73 +64,73 @@ const App: React.FC = () => {
           element={<Home language={language} setLanguage={setLanguage} />}
         />
 
-        <Route path="/backoffice" element={<BackofficeLogin />} />
+        {/* <Route path="/backoffice" element={<BackofficeLogin />} /> */}
 
-        <Route
+        {/* <Route
           path="/backoffice/dashboard"
           element={
             <ProtectedBackoffice>
               <RestaurantBackofficeDashboard />
             </ProtectedBackoffice>
           }
-        />
+        /> */}
 
-        <Route
+        {/* <Route
           path="/backoffice/reservation"
           element={
             <ProtectedBackoffice>
               <ReservationManagement />
             </ProtectedBackoffice>
           }
-        />
-        <Route
+        /> */}
+        {/* <Route
           path="/backoffice/menus"
           element={
             <ProtectedBackoffice>
               <MenuManagement />
             </ProtectedBackoffice>
           }
-        />
-        <Route
+        /> */}
+        {/* <Route
           path="/backoffice/customers"
           element={
             <ProtectedBackoffice>
               <CustomerManagement />
             </ProtectedBackoffice>
           }
-        />
-        <Route
+        /> */}
+        {/* <Route
           path="/backoffice/tables"
           element={
             <ProtectedBackoffice>
               <TableManagement />
             </ProtectedBackoffice>
           }
-        />
-        <Route
+        /> */}
+        {/* <Route
           path="/backoffice/orders"
           element={
             <ProtectedBackoffice>
               <OrderManagement />
             </ProtectedBackoffice>
           }
-        />
-        <Route
+        /> */}
+        {/* <Route
           path="/backoffice/order-history"
           element={
             <ProtectedBackoffice>
               <OrderHistory />
             </ProtectedBackoffice>
           }
-        />
-        <Route
+        /> */}
+        {/* <Route
           path="/order/q/:qrToken"
           element={<QrOrderEntry />}
-        />
-        <Route
+        /> */}
+        {/* <Route
           path="/order/q/:qrToken/menu"
           element={<CustomerMenu />}
-        />
+        /> */}
       </Routes>
     </BrowserRouter>
   );
